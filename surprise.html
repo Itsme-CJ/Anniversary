@@ -28,11 +28,53 @@
         #fff9f6;
     }
 
+    .petal-rain {
+      position: fixed;
+      z-index: 2;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .petal {
+      position: absolute;
+      top: -24px;
+      left: var(--left);
+      width: 13px;
+      height: 19px;
+      border-radius: 100% 0 100% 0;
+      background: linear-gradient(145deg, #f8cad5, #d982a0);
+      box-shadow: 0 2px 6px rgba(139, 73, 99, 0.12);
+      opacity: 0;
+      animation: petal-fall var(--duration) linear var(--delay) infinite;
+    }
+
+    @keyframes petal-fall {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -8vh, 0) rotate(0deg);
+      }
+
+      12% {
+        opacity: 0.75;
+      }
+
+      88% {
+        opacity: 0.65;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--drift), 112vh, 0) rotate(560deg);
+      }
+    }
+
     main {
       width: min(100% - 32px, 550px);
       padding: 40px 24px 32px;
       text-align: center;
       position: relative;
+      z-index: 1;
       border: 1px solid rgba(184, 116, 142, 0.2);
       border-radius: 30px;
       background: rgba(255, 255, 255, 0.48);
@@ -227,10 +269,28 @@
       *::after {
         transition-duration: 0.01ms !important;
       }
+
+      .petal-rain {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="petal-rain" aria-hidden="true">
+    <span class="petal" style="--left: 3%; --duration: 13s; --delay: -8s; --drift: 45px;"></span>
+    <span class="petal" style="--left: 11%; --duration: 16s; --delay: -3s; --drift: -35px;"></span>
+    <span class="petal" style="--left: 19%; --duration: 12s; --delay: -10s; --drift: 50px;"></span>
+    <span class="petal" style="--left: 27%; --duration: 15s; --delay: -5s; --drift: -45px;"></span>
+    <span class="petal" style="--left: 35%; --duration: 14s; --delay: -12s; --drift: 38px;"></span>
+    <span class="petal" style="--left: 43%; --duration: 17s; --delay: -6s; --drift: -52px;"></span>
+    <span class="petal" style="--left: 51%; --duration: 13s; --delay: -2s; --drift: 42px;"></span>
+    <span class="petal" style="--left: 59%; --duration: 16s; --delay: -11s; --drift: -38px;"></span>
+    <span class="petal" style="--left: 67%; --duration: 12s; --delay: -7s; --drift: 55px;"></span>
+    <span class="petal" style="--left: 75%; --duration: 15s; --delay: -1s; --drift: -48px;"></span>
+    <span class="petal" style="--left: 83%; --duration: 14s; --delay: -9s; --drift: 40px;"></span>
+    <span class="petal" style="--left: 91%; --duration: 17s; --delay: -4s; --drift: -42px;"></span>
+  </div>
   <main id="surprise">
     <p class="eyebrow">A little surprise for you</p>
     <h1>Happy <span>4th Anniversary</span></h1>
