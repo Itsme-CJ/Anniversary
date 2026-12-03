@@ -1,16 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff5f5">
-  <title>Happy 4th Anniversary</title>
+  <meta name="theme-color" content="#fff4f5">
+  <title>May munting surpresa para sa'yo</title>
   <style>
     :root {
-      color-scheme: light;
       font-family: Georgia, "Times New Roman", serif;
-      color: #633d4e;
-      background: #fff5f5;
+      color: #713e56;
+      background: #fff4f5;
     }
 
     * {
@@ -22,339 +21,132 @@
       margin: 0;
       display: grid;
       place-items: center;
-      overflow-x: hidden;
+      overflow: hidden;
       background:
-        radial-gradient(ellipse at 12% 18%, #ffe1e8 0, transparent 30%),
-        radial-gradient(ellipse at 90% 82%, #f8dbea 0, transparent 32%),
-        #fff8f5;
+        radial-gradient(ellipse at 12% 18%, #ffe1e8 0, transparent 32%),
+        radial-gradient(ellipse at 90% 82%, #f5dcec 0, transparent 34%),
+        #fff9f6;
     }
 
     main {
-      width: min(100% - 32px, 540px);
-      padding: 48px 24px 36px;
-      text-align: center;
+      width: min(100% - 32px, 430px);
+      padding: 38px 24px 32px;
       position: relative;
+      border: 1px solid rgba(184, 116, 142, 0.24);
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 24px 70px rgba(131, 73, 99, 0.12);
+      text-align: center;
     }
 
-    .eyebrow {
+    .decor {
       margin: 0 0 12px;
-      color: #ad6d83;
-      font: 600 0.72rem/1.4 Arial, sans-serif;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
+      font-size: 1.65rem;
+      letter-spacing: 0.28em;
     }
 
     h1 {
       margin: 0;
-      color: #8b4963;
-      font-size: clamp(2.4rem, 10vw, 4.5rem);
+      color: #884a67;
+      font-size: clamp(2rem, 8vw, 2.7rem);
       font-weight: 400;
-      line-height: 1.03;
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 900ms ease, transform 900ms ease;
     }
 
-    h1 span {
-      display: block;
-      margin-top: 8px;
-      color: #bd8292;
-      font-size: 0.54em;
-      font-style: italic;
+    .subtitle {
+      margin: 9px 0 24px;
+      color: #a27788;
+      font: 0.9rem/1.5 Arial, sans-serif;
     }
 
-    .message {
-      margin: 18px auto 0;
-      max-width: 340px;
-      color: #9c7480;
-      font: 0.98rem/1.65 Arial, sans-serif;
-      opacity: 0;
-      transition: opacity 900ms ease 350ms;
-    }
-
-    .bouquet {
-      position: relative;
-      height: 190px;
-      margin: 12px auto 4px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 7px;
-    }
-
-    .stem {
-      position: relative;
-      width: 3px;
-      height: 88px;
-      margin: 0 5px 16px;
-      border-radius: 3px;
-      background: linear-gradient(#73a978, #44865b);
-      transform: scaleY(0);
-      transform-origin: bottom;
-      transition: transform 700ms ease;
-    }
-
-    .stem::before,
-    .stem::after {
-      content: "";
-      position: absolute;
-      width: 23px;
-      height: 11px;
-      border-radius: 100% 0 100% 0;
-      background: #79ad7d;
-    }
-
-    .stem::before {
-      top: 43px;
-      left: 1px;
-      transform: rotate(20deg);
-    }
-
-    .stem::after {
-      top: 59px;
-      right: 1px;
-      transform: scaleX(-1) rotate(20deg);
-    }
-
-    .flower {
-      position: absolute;
-      z-index: 1;
-      top: -19px;
-      left: 50%;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: #e9a1b4;
-      box-shadow:
-        0 -12px 0 -2px #f4c0cb,
-        0 12px 0 -2px #f4c0cb,
-        12px 0 0 -2px #f4c0cb,
-        -12px 0 0 -2px #f4c0cb,
-        9px 9px 0 -2px #f4c0cb,
-        -9px 9px 0 -2px #f4c0cb,
-        9px -9px 0 -2px #f4c0cb,
-        -9px -9px 0 -2px #f4c0cb;
-      transform: translateX(-50%) scale(0);
-      transition: transform 450ms cubic-bezier(.2, 1.7, .45, 1);
-    }
-
-    .flower::after {
-      content: "";
-      position: absolute;
-      inset: 7px;
-      border-radius: 50%;
-      background: #f7d77c;
-    }
-
-    .stem:nth-child(1) {
-      height: 70px;
-      transform: rotate(-20deg) scaleY(0);
-    }
-
-    .stem:nth-child(2) {
-      height: 112px;
-    }
-
-    .stem:nth-child(3) {
-      height: 89px;
-      transform: rotate(13deg) scaleY(0);
-    }
-
-    .stem:nth-child(4) {
-      height: 125px;
-      transform: rotate(8deg) scaleY(0);
-    }
-
-    .stem:nth-child(5) {
-      height: 77px;
-      transform: rotate(22deg) scaleY(0);
-    }
-
-    .stem:nth-child(1) .flower,
-    .stem:nth-child(5) .flower {
-      background: #efb5a2;
-      box-shadow:
-        0 -12px 0 -2px #f8d1c2, 0 12px 0 -2px #f8d1c2,
-        12px 0 0 -2px #f8d1c2, -12px 0 0 -2px #f8d1c2,
-        9px 9px 0 -2px #f8d1c2, -9px 9px 0 -2px #f8d1c2,
-        9px -9px 0 -2px #f8d1c2, -9px -9px 0 -2px #f8d1c2;
-    }
-
-    .bloom .stem {
-      transform: scaleY(1);
-    }
-
-    .bloom .stem:nth-child(1) {
-      transform: rotate(-20deg) scaleY(1);
-    }
-
-    .bloom .stem:nth-child(3) {
-      transform: rotate(13deg) scaleY(1);
-    }
-
-    .bloom .stem:nth-child(4) {
-      transform: rotate(8deg) scaleY(1);
-    }
-
-    .bloom .stem:nth-child(5) {
-      transform: rotate(22deg) scaleY(1);
-    }
-
-    .bloom .flower {
-      transform: translateX(-50%) scale(1);
-    }
-
-    .bloom .stem:nth-child(1) .flower { transition-delay: 180ms; }
-    .bloom .stem:nth-child(2) .flower { transition-delay: 330ms; }
-    .bloom .stem:nth-child(3) .flower { transition-delay: 470ms; }
-    .bloom .stem:nth-child(4) .flower { transition-delay: 580ms; }
-    .bloom .stem:nth-child(5) .flower { transition-delay: 680ms; }
-
-    .bloom h1,
-    .bloom .message {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .replay {
-      margin-top: 28px;
-      padding: 12px 22px;
-      border: 1px solid #d6a5b3;
-      border-radius: 999px;
-      color: #8b4963;
-      background: rgba(255, 255, 255, 0.62);
-      font: 600 0.82rem Arial, sans-serif;
-      cursor: pointer;
-      transition: background 180ms ease, transform 180ms ease;
-    }
-
-    .replay:hover {
-      background: #fff;
-      transform: translateY(-2px);
-    }
-
-    .replay:focus-visible {
-      outline: 3px solid #bd8292;
-      outline-offset: 3px;
-    }
-
-    .qr-card {
-      width: min(100%, 280px);
-      margin: 36px auto 0;
-      padding: 17px;
-      border: 1px solid rgba(189, 130, 146, 0.3);
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.68);
-      font: 0.78rem/1.5 Arial, sans-serif;
-      color: #9c7480;
-    }
-
-    .qr-card p {
-      margin: 0 0 11px;
-    }
-
-    .qr-card img {
-      display: block;
-      width: 160px;
-      height: 160px;
+    .qr-frame {
+      width: 248px;
+      height: 248px;
+      max-width: 100%;
       margin: 0 auto;
+      padding: 14px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #efd6df;
+      border-radius: 22px;
       background: white;
+      box-shadow: 0 8px 26px rgba(131, 73, 99, 0.1);
     }
 
-    .qr-card[hidden],
-    .qr-card img[hidden] {
+    .qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .qr-frame img[hidden] {
       display: none;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
+    .status {
+      min-height: 20px;
+      margin: 13px 0 0;
+      color: #a27788;
+      font: 0.78rem/1.5 Arial, sans-serif;
+    }
+
+    .bottom-note {
+      margin: 20px 0 0;
+      color: #bd8292;
+      font-size: 0.88rem;
+      font-style: italic;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      main {
+        animation: arrive 800ms ease both;
+      }
+
+      .decor {
+        animation: sway 3s ease-in-out infinite alternate;
+      }
+
+      @keyframes arrive {
+        from { opacity: 0; transform: translateY(14px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes sway {
+        from { transform: rotate(-4deg); }
+        to { transform: rotate(4deg); }
       }
     }
   </style>
 </head>
 <body>
-  <main id="surprise">
-    <p class="eyebrow">A little surprise for you</p>
-    <h1>Happy <span>4th Anniversary</span></h1>
-    <p class="message">Four years of love, laughter, and beautiful memories. Here’s to many more together. I love you!
-    Alam ko sobrang though ng year nato alam ko hindi madali lalo na sayo sa mga nangyare at naparamdam ko sayong sakit ng loob 
-    pag iyak, at marami pang iba pero Happy Anniversary Mahal ko nakaya naten at lalo na ikaw nakaya moko alam ko napapasuko kana sa mga nangyayare saten
-    pero gusto kolang sabihin sayo na mahal na mahal kita ilang ulit koman sinabi na mag babago nako 
-    pero this time no more pain sayo sa lahat ng pinaramdam ko for the past years 
-    hindi madali alam ko naappriciate kita paulit ulit mokong pinapatawad at umaasa ka sa pag babago ko. It tooks 4 yrs bago pako magbago 
-    pero gagawin ko iyon dahil syempre mahal kita at pangalawa ayaw na ayaw nakita masaktan pa ng dahil saken at ayaw ko naden ma feel mo na
-    parang mag isa ka sa laban na ito. Gusto ko ma feel mo na okay na lahat wala kana iba iniisip kundi mga problema mo wala kana problema saken 
-    alam mo nandito ako para samahan ka sa lahat gusto ko ganon mangyare at gagawin ko lahat para mang yare yon 
-    Thankyou sosomuch mahal for the past 4 yrs of love mahal naiintindihan ko bakit mo nasasabi saken mga yon alam koden ang dahil at dikita sinisisi don 
-    pasensya kana dahil nasisisi mopa sarili mo na parang dimo deserve makaramdam ng pagmamahal na ikaw naman inaalagaan 
-    sorry diko naparamdam sayo yon pero pangako ko mahal lahat ng kailangan baguhin babaguhn ko from the start the moment na minamhal moko 
-    at sa moment nato aalisin ko lahat ng mga traumas and mga sakit ng loob ng naparanas ko sayo 
-    diko hinihiling agad ang pag papatawad mo pero kung mabibigyan ako ng chance at piliin mo na bigyan ulit ako ng pag kakataon ay sisigurduhin
-    kong hindi ka magsisisi 
-    I will give the loved the you deserve and gagawin kong mas magaan pa ang buhay mo kasama ako 
-    From the moment i saw you and till 4 yrs past same feelings ko sayo mahal
-    kung gaano kita minahal nung una ganon na ganon kita minamahal hanggang ngayon 
-    Salamat sa lahat ng libre ng walang sumbat 
-    sa pag sasalo saken pag wala ako
-    pag wala akong kakampe 
-    ikaw laging nandyan lagi nandyan for me 
-    maram pang bagay na ikaw lang nakasama ko sa buhay kahiit ups and down 
-    kasama kita kahit sa mga first time ko sa buhay ikaw kasama ko
-    nag papasalamat ako dahil nakilala kita kung hindi dahil sayo wala ako dito 
-    ikaw ang buhay ko oo totoo ikaw ang buhay ko mas mahal pakita kesa sa sarili ko 
-    sana mag bati napo tayo mahal ko 
-    Thankyou sosomuch for the 4 yrs sa lahat mahal 
-    at pasensya na sa lahat ng emotions na nafeel mo saken</p>
-
-    <div class="bouquet" aria-hidden="true">
-      <div class="stem"><span class="flower"></span></div>
-      <div class="stem"><span class="flower"></span></div>
-      <div class="stem"><span class="flower"></span></div>
-      <div class="stem"><span class="flower"></span></div>
-      <div class="stem"><span class="flower"></span></div>
+  <main>
+    <p class="decor" aria-hidden="true">🌷 ♡ 🌸</p>
+    <h1>Para sa'yo</h1>
+    <p class="subtitle">May munting sorpresa akong inihanda para sa'yo.</p>
+    <div class="qr-frame">
+      <img id="qr-code" alt="I-scan ang QR code para buksan ang iyong sorpresa" hidden>
     </div>
-
-    <button class="replay" type="button">Bloom again</button>
-    <section class="qr-card" id="qr-card" hidden aria-label="Share this surprise">
-      <p>Scan to open this anniversary surprise</p>
-      <img id="qr-code" alt="QR code for this anniversary page" hidden>
-      <p id="qr-note"></p>
-    </section>
+    <p class="status" id="status" role="status">I-scan ako para buksan ang surprise.</p>
+    <p class="bottom-note">Made with love ♡</p>
   </main>
 
   <script>
-    const surprise = document.querySelector("#surprise");
-    const replayButton = document.querySelector(".replay");
-    const qrCard = document.querySelector("#qr-card");
     const qrCode = document.querySelector("#qr-code");
-    const qrNote = document.querySelector("#qr-note");
-
-    function bloom() {
-      surprise.classList.remove("bloom");
-      void surprise.offsetWidth;
-      surprise.classList.add("bloom");
-    }
-
-    replayButton.addEventListener("click", bloom);
-    window.setTimeout(bloom, 350);
+    const status = document.querySelector("#status");
 
     if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-      qrCard.hidden = false;
-      qrCode.src = "https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=" +
-        encodeURIComponent(window.location.href);
+      const surpriseUrl = new URL("surprise.html", window.location.href).href;
+      qrCode.src = "https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=" +
+        encodeURIComponent(surpriseUrl);
       qrCode.addEventListener("load", function () {
         qrCode.hidden = false;
-        qrNote.textContent = "This QR opens this page.";
+        status.textContent = "I-scan ang code gamit ang camera ng phone.";
       });
       qrCode.addEventListener("error", function () {
-        qrNote.textContent = "QR code could not be loaded. Please try again later.";
+        status.textContent = "Hindi ma-load ang QR. Subukan ulit mamaya.";
       });
+    } else {
+      status.textContent = "Lalabas ang QR kapag na-publish na ang website.";
     }
   </script>
 </body>
 </html>
- 
